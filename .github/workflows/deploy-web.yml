@@ -33,6 +33,11 @@ jobs:
           mkdir -p site/parc
           cp course-copains/parc.html site/parc/index.html
           cp course-copains/personnages.html site/parc/personnages.html
+          cp -r jeux site/jeux
+          for j in foot penaltys licornes copa; do
+            rsvg-convert -w 192 -h 192 jeux/$j/icon.svg -o site/jeux/$j/icon-192.png
+            rsvg-convert -w 512 -h 512 jeux/$j/icon.svg -o site/jeux/$j/icon-512.png
+          done
           touch site/.nojekyll
           ls -la site site/fonts
 
